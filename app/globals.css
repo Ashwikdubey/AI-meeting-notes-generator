@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+    --sidebar: 210 40% 98%;
+    --sidebar-foreground: 222.2 84% 4.9%;
+    --sidebar-border: 214.3 31.8% 91.4%;
+    --sidebar-accent: 210 40% 93%;
+    --sidebar-accent-foreground: 222.2 47.4% 11.2%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 7%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 7%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar: 222.2 84% 6%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-border: 217.2 32.6% 17.5%;
+    --sidebar-accent: 217.2 32.6% 14%;
+    --sidebar-accent-foreground: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* TipTap editor styles */
+.tiptap {
+  @apply outline-none min-h-[calc(100vh-240px)] leading-relaxed;
+}
+
+.tiptap p.is-editor-empty:first-child::before {
+  @apply text-muted-foreground pointer-events-none float-left h-0;
+  content: attr(data-placeholder);
+}
+
+.tiptap p.is-empty::before {
+  @apply text-muted-foreground/60 pointer-events-none float-left h-0 text-sm;
+  content: attr(data-placeholder);
+}
+
+.tiptap h1 {
+  @apply text-4xl font-bold tracking-tight mt-8 mb-4 first:mt-0;
+}
+
+.tiptap h2 {
+  @apply text-3xl font-semibold tracking-tight mt-6 mb-3 first:mt-0;
+}
+
+.tiptap h3 {
+  @apply text-2xl font-semibold tracking-tight mt-5 mb-2 first:mt-0;
+}
+
+.tiptap p {
+  @apply mb-3 leading-7;
+}
+
+.tiptap ul {
+  @apply list-disc pl-6 mb-3 space-y-1;
+}
+
+.tiptap ol {
+  @apply list-decimal pl-6 mb-3 space-y-1;
+}
+
+.tiptap li {
+  @apply leading-7;
+}
+
+.tiptap blockquote {
+  @apply border-l-4 border-border pl-4 italic text-muted-foreground my-4;
+}
+
+.tiptap code {
+  @apply bg-muted text-foreground rounded px-1.5 py-0.5 text-sm font-mono;
+}
+
+.tiptap pre {
+  @apply bg-muted rounded-lg p-4 my-4 overflow-x-auto;
+}
+
+.tiptap pre code {
+  @apply bg-transparent p-0 text-sm;
+}
+
+.tiptap a {
+  @apply text-blue-500 underline underline-offset-2 hover:text-blue-600 cursor-pointer;
+}
+
+.tiptap mark {
+  @apply bg-yellow-200 dark:bg-yellow-900 rounded px-0.5;
+}
+
+.tiptap hr {
+  @apply border-border my-6;
+}
+
+/* Bubble menu */
+.bubble-menu {
+  @apply flex items-center gap-0.5 bg-popover border border-border rounded-lg shadow-lg p-1;
+}
+
+/* Floating menu */
+.floating-menu {
+  @apply flex items-center gap-0.5 bg-popover border border-border rounded-lg shadow-lg p-1;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  @apply w-1.5 h-1.5;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/30 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/50;
+}
+
+/* Selection */
+::selection {
+  @apply bg-blue-200 dark:bg-blue-800;
+}
+
+/* Transitions */
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* AI result styling */
+.ai-result p {
+  @apply text-sm leading-relaxed mb-2;
+}
+
+.ai-result ul {
+  @apply text-sm list-disc pl-4;
+}
+
+.ai-result li {
+  @apply text-sm mb-1;
+}
